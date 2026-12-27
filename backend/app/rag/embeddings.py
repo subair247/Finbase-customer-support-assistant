@@ -1,45 +1,52 @@
-from threading import Lock
-
-from sentence_transformers import SentenceTransformer
+import google.generativeai as genai
 
 from app.config import get_settings
 from app.system.cache import embedding_cache
 
 settings = get_settings()
+GEMINI_EMBED_MODEL = "models/text-embedding-004"
 
 class EmbeddingService:
-    """Lazy-loads SentenceTransformer and caches query embeddings."""
+    """Uses Gemini Embedding API for low-memory cloud deployment, with caching."""
 
-    def __init__(self, model_name: str | None = None) -> None:
-        self.model_name = model_name or settings.embedding_model
-        self._model: SentenceTransformer | None = None
-        self._lock = Lock()
+    def __init__(self) -> None:
+        self._configured = False
 
-    def _get_model(self) -> SentenceTransformer:
-        if self._model is None:
-            with self._lock:
-                if self._model is None:
-                    self._model = SentenceTransformer(self.model_name)
-        return self._model
+    def _ensure_configured(self) -> None:
+        if not settings.llm_api_key:
+            raise RuntimeError("LLM_API_KEY is not configured in environment.")
+        if not self._configured:
+            genai.configure(api_key=settings.llm_api_key)
+            self._configured = True
 
     def embed_query(self, text: str) -> list[float]:
         cached = embedding_cache.get("emb", text)
         if cached is not None:
             return cached
 
-        vector = self._get_model().encode(text, normalize_embeddings=True).tolist()
+        self._ensure_configured()
+        result = genai.embed_content(
+            model=GEMINI_EMBED_MODEL,
+            content=text,
+            task_type="retrieval_query",
+        )
+        vector = result["embedding"]
         embedding_cache.set("emb", text, vector)
         return vector
 
     def embed_documents(self, texts: list[str]) -> list[list[float]]:
         if not texts:
             return []
-        vectors = self._get_model().encode(
-            texts,
-            batch_size=32,
-            normalize_embeddings=True,
-            show_progress_bar=False,
-        )
-        return [v.tolist() for v in vectors]
+        self._ensure_configured()
+        vectors: list[list[float]] = []
+        for i in range(0, len(texts), 50):
+            batch = texts[i : i + 50]
+            result = genai.embed_content(
+                model=GEMINI_EMBED_MODEL,
+                content=batch,
+                task_type="retrieval_document",
+            )
+            vectors.extend(result["embedding"])
+        return vectors
 
 embedding_service = EmbeddingService()

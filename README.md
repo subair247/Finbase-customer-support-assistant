@@ -4,6 +4,9 @@ An AI-powered FinTech customer support assistant built with **Retrieval-Augmente
 
 Instead of acting as a generic chatbot wrapper around an LLM, the assistant answers customer questions using **only** FinBase's 6 official policy documents — attaching exact document, section, and page citations, and cleanly refusing when a question falls outside FinBase's policies.
 
+- **Live App:** https://<your-vercel-url>
+- **Backend Health:** https://<your-render-url>/health
+
 ## Knowledge Base Documents
 
 All 6 official FinBase policy documents (effective October 1, 2026) are ingested into **966 deduplicated chunks**:
@@ -121,7 +124,7 @@ flowchart TB
 | **Frontend** | React 18, Vite 5, CSS3, Fetch + Server-Sent Events (SSE) |
 | **Backend API** | Python 3.11, FastAPI, Uvicorn, Pydantic v2, Pydantic Settings |
 | **Document Processing** | PyMuPDF (`fitz`), `pdfplumber`, `python-docx`, LangChain Text Splitters |
-| **Embeddings & Retrieval** | Sentence Transformers (`all-MiniLM-L6-v2`), CrossEncoder (`ms-marco-MiniLM-L-6-v2`), ChromaDB (persistent), `rank-bm25` |
+| **Embeddings & Retrieval** | Gemini Embedding API `(models/text-embedding-004)`, ChromaDB `(persistent)`, rank-bm25 `(optional CrossEncoder reranker when ENABLE_RERANKER=true)`|
 | **LLM** | Google Gemini API (`gemini-2.5-flash`) |
 | **System Design Helpers** | `slowapi`, `tenacity`, `cachetools`, Python structured JSON `logging`, SHA-256 `hashlib` |
 | **Testing & Deployment** | Pytest, `pytest-asyncio`, `httpx`, Docker, Docker Compose, Nginx |
@@ -136,6 +139,7 @@ flowchart TB
 | **Raw Markdown asterisks appeared in chat bubbles** | Gemini output like `* **Minimum Salary:**` displayed literally because the chat bubble renders plain text. | Added an explicit plain-text formatting rule in `backend/app/rag/prompt_templates.py` to use simple `-` bullets without `**` bold markers. |
 | **Cross-document UPI answer flagged as `0% P@4` in eval** | On `Q02` (daily UPI limit), retrieval pulled `sample_4.pdf`, which also contains the `₹1,00,000` UPI limit, while `test_questions.json` listed only `sample_2.pdf`. | Verified the answer itself was accurate (`Grounded: Yes`) and documented the overlapping policy fact across `sample_2.pdf` and `sample_4.pdf` so expected docs can reflect both sources. |
 | **Slow first query (~57.8s)** | The very first question after startup took nearly a minute before dropping to ~3.6–5.4 seconds on later queries. | Caused by lazy-loading the embedding and CrossEncoder models into CPU memory on first request; subsequent queries reuse the cached in-memory models. |
+| **Render free-tier Out of Memory (512 MB)** | Installing `sentence-transformers` pulled in PyTorch, exceeding Render's 512 MB free RAM limit on startup, and Uvicorn needed `$PORT` binding. | Switched `embeddings.py` to Gemini's `models/text-embedding-004` API, lazy-imported `CrossEncoder`, removed `sentence-transformers` from `requirements.txt`, and updated `backend/Dockerfile` to bind `${PORT:-8000}`. |
 
 ## Project Structure
 

@@ -16,13 +16,14 @@ class RerankerService:
         self._model: CrossEncoder | None = None
         self._lock = Lock()
 
-    def _get_model(self) -> CrossEncoder | None:
+    def _get_model(self):
         if not settings.enable_reranker:
             return None
         if self._model is None:
             with self._lock:
                 if self._model is None:
                     try:
+                        from sentence_transformers import CrossEncoder
                         self._model = CrossEncoder(self.model_name)
                     except Exception:
                         return None
