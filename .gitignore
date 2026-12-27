@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & secrets
+.env
+backend/.env
+frontend/.env
+
+# Local data artifacts & vector store
+vector_store/
+data/processed/
+data/manifest.json
+backend/app/evaluation/results/*.json
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# IDE / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# GitHub config
+.github/

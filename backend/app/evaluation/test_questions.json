@@ -1,0 +1,194 @@
+[
+  {
+    "id": "Q01",
+    "category": "direct_factual",
+    "question": "What is the minimum and maximum deposit amount for a FinBase Fixed Deposit?",
+    "expected_docs": ["sample_1.pdf"],
+    "expected_keywords": ["1,000", "50,00,000"],
+    "answerable": true
+  },
+  {
+    "id": "Q02",
+    "category": "direct_factual",
+    "question": "What is the standard daily UPI transaction limit on FinBase?",
+    "expected_docs": ["sample_2.pdf"],
+    "expected_keywords": ["1,00,000", "20"],
+    "answerable": true
+  },
+  {
+    "id": "Q03",
+    "category": "direct_factual",
+    "question": "What documents are needed during a FinBase Video KYC call?",
+    "expected_docs": ["sample_6.pdf"],
+    "expected_keywords": ["PAN", "white", "pen"],
+    "answerable": true
+  },
+  {
+    "id": "Q04",
+    "category": "numerical",
+    "question": "What is the foreclosure charge on a FinBase personal loan closed before 24 months?",
+    "expected_docs": ["sample_5.pdf"],
+    "expected_keywords": ["3.0%", "18%", "GST"],
+    "answerable": true
+  },
+  {
+    "id": "Q05",
+    "category": "numerical",
+    "question": "What is the FD interest rate for a senior citizen on a 1 year to less than 2 years tenure?",
+    "expected_docs": ["sample_1.pdf"],
+    "expected_keywords": ["8.00%"],
+    "answerable": true
+  },
+  {
+    "id": "Q06",
+    "category": "numerical",
+    "question": "What compensation does FinBase pay if a failed UPI transaction auto-reversal exceeds T+2 business days?",
+    "expected_docs": ["sample_2.pdf"],
+    "expected_keywords": ["100", "day"],
+    "answerable": true
+  },
+  {
+    "id": "Q07",
+    "category": "numerical",
+    "question": "What is the cash advance fee on a FinBase credit card?",
+    "expected_docs": ["sample_3.pdf"],
+    "expected_keywords": ["2.5%", "300", "3.49%"],
+    "answerable": true
+  },
+  {
+    "id": "Q08",
+    "category": "conditional",
+    "question": "What happens if I close a FinBase Fixed Deposit within 7 days of opening it?",
+    "expected_docs": ["sample_1.pdf"],
+    "expected_keywords": ["zero", "7"],
+    "answerable": true
+  },
+  {
+    "id": "Q09",
+    "category": "conditional",
+    "question": "What is the UPI limit during the 24-hour cooling period after resetting my PIN?",
+    "expected_docs": ["sample_2.pdf"],
+    "expected_keywords": ["5,000", "24"],
+    "answerable": true
+  },
+  {
+    "id": "Q10",
+    "category": "conditional",
+    "question": "What is my liability if I report an unauthorized transaction 5 days after it occurred?",
+    "expected_docs": ["sample_6.pdf"],
+    "expected_keywords": ["5,000", "4", "7"],
+    "answerable": true
+  },
+  {
+    "id": "Q11",
+    "category": "comparison",
+    "question": "Compare the annual fee and forex markup of FinBase Neo, Luxe, and Metal credit cards.",
+    "expected_docs": ["sample_3.pdf"],
+    "expected_keywords": ["999", "4,999", "3.50%", "1.50%", "1.00%"],
+    "answerable": true
+  },
+  {
+    "id": "Q12",
+    "category": "comparison",
+    "question": "What is the difference between Minimum KYC and Full KYC limits on FinBase?",
+    "expected_docs": ["sample_6.pdf"],
+    "expected_keywords": ["10,000", "1,00,000", "12"],
+    "answerable": true
+  },
+  {
+    "id": "Q13",
+    "category": "comparison",
+    "question": "Compare the auto-reversal SLA for failed IMPS vs failed POS transactions at FinBase.",
+    "expected_docs": ["sample_2.pdf"],
+    "expected_keywords": ["T+1", "T+3"],
+    "answerable": true
+  },
+  {
+    "id": "Q14",
+    "category": "multi_condition",
+    "question": "What are the eligibility requirements for a salaried employee applying for a FinBase personal loan?",
+    "expected_docs": ["sample_5.pdf"],
+    "expected_keywords": ["21", "58", "25,000", "720", "55%"],
+    "answerable": true
+  },
+  {
+    "id": "Q15",
+    "category": "multi_condition",
+    "question": "How is interest calculated on a FinBase Digital Savings Account across different balance tiers?",
+    "expected_docs": ["sample_4.pdf"],
+    "expected_keywords": ["3.50%", "6.00%", "7.00%"],
+    "answerable": true
+  },
+  {
+    "id": "Q16",
+    "category": "multi_condition",
+    "question": "How can I get the annual fee waived on the Luxe and Metal credit cards?",
+    "expected_docs": ["sample_3.pdf"],
+    "expected_keywords": ["1,20,000", "5,00,000"],
+    "answerable": true
+  },
+  {
+    "id": "Q17",
+    "category": "cross_document",
+    "question": "Are both savings accounts and personal loans linked to UPI limits and grievance support on FinBase?",
+    "expected_docs": ["sample_4.pdf", "sample_2.pdf", "sample_5.pdf"],
+    "expected_keywords": ["1,00,000", "support@finbase.com"],
+    "answerable": true
+  },
+  {
+    "id": "Q18",
+    "category": "cross_document",
+    "question": "If I open a zero-balance savings account with Full KYC, what is my NEFT limit and Video KYC schedule?",
+    "expected_docs": ["sample_4.pdf", "sample_6.pdf"],
+    "expected_keywords": ["9:00", "8:00"],
+    "answerable": true
+  },
+  {
+    "id": "Q19",
+    "category": "paraphrased",
+    "question": "My UPI payment failed with code U69 — what does it mean?",
+    "expected_docs": ["sample_2.pdf"],
+    "expected_keywords": ["U69", "NPCI", "Timeout"],
+    "answerable": true
+  },
+  {
+    "id": "Q20",
+    "category": "paraphrased",
+    "question": "Do I get charged anything for keeping zero money in my FinBase savings account?",
+    "expected_docs": ["sample_4.pdf"],
+    "expected_keywords": ["zero"],
+    "answerable": true
+  },
+  {
+    "id": "Q21",
+    "category": "paraphrased",
+    "question": "How long after paying off a personal loan will I get my digital NOC?",
+    "expected_docs": ["sample_5.pdf"],
+    "expected_keywords": ["3", "business days", "free"],
+    "answerable": true
+  },
+  {
+    "id": "Q22",
+    "category": "unanswerable",
+    "question": "Can I get a 30-year home loan from FinBase?",
+    "expected_docs": [],
+    "expected_keywords": [],
+    "answerable": false
+  },
+  {
+    "id": "Q23",
+    "category": "unanswerable",
+    "question": "Does FinBase offer Bitcoin or Ethereum cryptocurrency wallets?",
+    "expected_docs": ["sample_1.pdf"],
+    "expected_keywords": ["not", "no"],
+    "answerable": false
+  },
+  {
+    "id": "Q24",
+    "category": "unanswerable",
+    "question": "What is FinBase's interest rate for agricultural farmland loans?",
+    "expected_docs": ["sample_1.pdf"],
+    "expected_keywords": [],
+    "answerable": false
+  }
+]
