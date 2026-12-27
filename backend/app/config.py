@@ -58,7 +58,7 @@ class Settings(BaseSettings):
 
     @property
     def allowed_origins(self) -> list[str]:
-        origins = [o.strip() for o in self.frontend_url.split(",") if o.strip()]
+        origins = [o.strip().rstrip("/") for o in self.frontend_url.split(",") if o.strip()]
         return origins or ["http://localhost:5173"]
 
 @lru_cache
