@@ -4,7 +4,7 @@ from app.config import get_settings
 from app.system.cache import embedding_cache
 
 settings = get_settings()
-GEMINI_EMBED_MODEL = "models/text-embedding-004"
+GEMINI_EMBED_MODEL = "models/gemini-embedding-001"
 
 class EmbeddingService:
     """Uses Gemini Embedding API for low-memory cloud deployment, with caching."""
