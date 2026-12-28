@@ -4,8 +4,8 @@ An AI-powered FinTech customer support assistant built with **Retrieval-Augmente
 
 Instead of acting as a generic chatbot wrapper around an LLM, the assistant answers customer questions using **only** FinBase's 6 official policy documents — attaching exact document, section, and page citations, and cleanly refusing when a question falls outside FinBase's policies.
 
-- **Live App:** https://<your-vercel-url>
-- **Backend Health:** https://<your-render-url>/health
+- **Live App:** https://finbase-customer-support-assistant-nu.vercel.app
+- **Backend Health:** https://finbase-customer-support-assistant-qoxq.onrender.com/health
 
 ## Knowledge Base Documents
 
