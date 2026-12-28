@@ -11,6 +11,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
 
 COPY backend ./backend
 COPY data/raw ./data/raw
+COPY vector_store ./vector_store
 
 WORKDIR /app/backend
 EXPOSE 8000
