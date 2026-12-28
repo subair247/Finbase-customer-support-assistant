@@ -12,7 +12,6 @@ frontend/.env
 
 # Local data artifacts & vector store
 data/processed/
-backend/app/evaluation/results/*.json
 
 # Frontend
 frontend/node_modules/

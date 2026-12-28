@@ -1,0 +1,292 @@
+{
+  "timestamp": "2026-12-27T14:29:54.141915+00:00",
+  "metrics": {
+    "total_questions": 6,
+    "precision_at_4": 0.8333,
+    "recall_at_4": 0.8333,
+    "mrr": 0.8333,
+    "answer_correctness": 0.8056,
+    "citation_accuracy": 0.8333,
+    "groundedness_rate": 1.0,
+    "hallucination_rate": 0.0,
+    "avg_latency_ms": 3658.09
+  },
+  "details": [
+    {
+      "id": "Q01",
+      "category": "direct_factual",
+      "question": "What is the minimum and maximum deposit amount for a FinBase Fixed Deposit?",
+      "answer": "Based on FinBase's provided policy documents, the maximum deposit amount per single booking is I50,00,000 (50 Lakhs) (Source: sample_1.pdf — Section 22, p. 9, 14, 19, and 24). \n\nPlease note that FinBase's provided policy documents do not contain information regarding the minimum deposit amount.",
+      "answerable": true,
+      "grounded": true,
+      "refused": true,
+      "confidence": 0.93,
+      "latency_ms": 9632.98,
+      "sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
+          "page": 9,
+          "policy_code": "FB-POL-FDW-2026-V3",
+          "score": 0.936
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
+          "page": 19,
+          "policy_code": "FB-POL-FDW-2026-V3",
+          "score": 0.9342
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
+          "page": 14,
+          "policy_code": "FB-POL-FDW-2026-V3",
+          "score": 0.9293
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
+          "page": 24,
+          "policy_code": "FB-POL-FDW-2026-V3",
+          "score": 0.9278
+        }
+      ],
+      "precision_at_4": 1.0,
+      "recall_at_4": 1.0,
+      "mrr": 1.0,
+      "keyword_score": 0.5,
+      "citation_accuracy": 1.0
+    },
+    {
+      "id": "Q02",
+      "category": "direct_factual",
+      "question": "What is the standard daily UPI transaction limit on FinBase?",
+      "answer": "The standard daily UPI transaction limit is I1,00,000 or a maximum of 20 outbound transactions per rolling 24-hour window (Source: sample_4.pdf — Section 23: Digital Savings Account FAQ Directory (Items 1 - 100), p. 16, 18, 20, and 23).",
+      "answerable": true,
+      "grounded": true,
+      "refused": false,
+      "confidence": 0.95,
+      "latency_ms": 2317.8,
+      "sources": [
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+          "page": 16,
+          "policy_code": "FB-POL-SAV-2026-V3",
+          "score": 0.9551
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+          "page": 20,
+          "policy_code": "FB-POL-SAV-2026-V3",
+          "score": 0.9506
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+          "page": 18,
+          "policy_code": "FB-POL-SAV-2026-V3",
+          "score": 0.9465
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+          "page": 23,
+          "policy_code": "FB-POL-SAV-2026-V3",
+          "score": 0.9422
+        }
+      ],
+      "precision_at_4": 0.0,
+      "recall_at_4": 0.0,
+      "mrr": 0.0,
+      "keyword_score": 1.0,
+      "citation_accuracy": 0.0
+    },
+    {
+      "id": "Q03",
+      "category": "direct_factual",
+      "question": "What documents are needed during a FinBase Video KYC call?",
+      "answer": "To complete a FinBase Video KYC verification, you need the following items:\n* Your original physical PAN card\n* A blank white sheet of paper\n* A blue/black pen for live signature capture\n* GPS enabled in India\n\n(Source: sample_6.pdf — Section 23, p. 11, 18, 21, and 23)",
+      "answerable": true,
+      "grounded": true,
+      "refused": false,
+      "confidence": 0.95,
+      "latency_ms": 1364.85,
+      "sources": [
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 21,
+          "policy_code": "FB-POL-KYC-SEC-2026-V5",
+          "score": 0.953
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 18,
+          "policy_code": "FB-POL-KYC-SEC-2026-V5",
+          "score": 0.9505
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 23,
+          "policy_code": "FB-POL-KYC-SEC-2026-V5",
+          "score": 0.9489
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 11,
+          "policy_code": "FB-POL-KYC-SEC-2026-V5",
+          "score": 0.9479
+        }
+      ],
+      "precision_at_4": 1.0,
+      "recall_at_4": 1.0,
+      "mrr": 1.0,
+      "keyword_score": 1.0,
+      "citation_accuracy": 1.0
+    },
+    {
+      "id": "Q04",
+      "category": "numerical",
+      "question": "What is the foreclosure charge on a FinBase personal loan closed before 24 months?",
+      "answer": "According to FinBase policy, because the loan is closed prior to completing 24 months, the applicable foreclosure charge is 3% of the outstanding principal balance plus 18% GST (Source: sample_5.pdf — Section 2.2, p. 11, 14, 16, and 21).",
+      "answerable": true,
+      "grounded": true,
+      "refused": false,
+      "confidence": 0.97,
+      "latency_ms": 3168.56,
+      "sources": [
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 2.2. [Reference Policy Section: Clause PL-REG-026].",
+          "page": 14,
+          "policy_code": "FB-POL-PL-2026-V4",
+          "score": 0.9747
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 2.2. [Reference Policy Section: Clause PL-REG-006].",
+          "page": 11,
+          "policy_code": "FB-POL-PL-2026-V4",
+          "score": 0.974
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 2.2. [Reference Policy Section: Clause PL-REG-036].",
+          "page": 16,
+          "policy_code": "FB-POL-PL-2026-V4",
+          "score": 0.9706
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 2.2. [Reference Policy Section: Clause PL-REG-066].",
+          "page": 21,
+          "policy_code": "FB-POL-PL-2026-V4",
+          "score": 0.9599
+        }
+      ],
+      "precision_at_4": 1.0,
+      "recall_at_4": 1.0,
+      "mrr": 1.0,
+      "keyword_score": 0.6667,
+      "citation_accuracy": 1.0
+    },
+    {
+      "id": "Q07",
+      "category": "numerical",
+      "question": "What is the cash advance fee on a FinBase credit card?",
+      "answer": "Based on FinBase's policy documents, an ATM cash advance using a FinBase credit card incurs a transaction fee of 2.5% of the withdrawn amount (with a minimum of I300), plus immediate interest at 3.49% per month (Source: sample_3.pdf | FB-POL-CC-2026-V5 | Section 20, p. 11, 14, 21, and 24).",
+      "answerable": true,
+      "grounded": true,
+      "refused": false,
+      "confidence": 0.96,
+      "latency_ms": 2426.01,
+      "sources": [
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 20: Credit Card Processing Rules & Security Standards 20",
+          "page": 21,
+          "policy_code": "FB-POL-CC-2026-V5",
+          "score": 0.9638
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 20: Credit Card Processing Rules & Security Standards 20",
+          "page": 14,
+          "policy_code": "FB-POL-CC-2026-V5",
+          "score": 0.9637
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 20: Credit Card Processing Rules & Security Standards 20",
+          "page": 24,
+          "policy_code": "FB-POL-CC-2026-V5",
+          "score": 0.9613
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 20: Credit Card Processing Rules & Security Standards 20",
+          "page": 11,
+          "policy_code": "FB-POL-CC-2026-V5",
+          "score": 0.9602
+        }
+      ],
+      "precision_at_4": 1.0,
+      "recall_at_4": 1.0,
+      "mrr": 1.0,
+      "keyword_score": 1.0,
+      "citation_accuracy": 1.0
+    },
+    {
+      "id": "Q15",
+      "category": "multi_condition",
+      "question": "How is interest calculated on a FinBase Digital Savings Account across different balance tiers?",
+      "answer": "FinBase calculates interest on daily end-of-day (or daily closing) balances, which is credited quarterly on March 31, June 30, September 30, and December 31 (Source: sample_4.pdf — Section 2, p. 1). \n\nSpecifically, for an account balance of I5,00,000, the interest rates are structured across tiers as follows:\n* The first I1,00,000 earns 3.50% p.a. (Source: sample_4.pdf — Section 23, p. 9 & p. 14).\n* The incremental I4,00,000 earns 6.00% p.a. (Source: sample_4.pdf — Section 23, p. 9 & p. 14).",
+      "answerable": true,
+      "grounded": true,
+      "refused": false,
+      "confidence": 0.77,
+      "latency_ms": 3038.36,
+      "sources": [
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 2: Tiered Savings Account Interest Rate Slabs",
+          "page": 1,
+          "policy_code": "FB-POL-SAV-2026-V3",
+          "score": 0.8116
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+          "page": 9,
+          "policy_code": "FB-POL-SAV-2026-V3",
+          "score": 0.6686
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 1: Account Features and Minimum Balance Terms",
+          "page": 1,
+          "policy_code": "FB-POL-SAV-2026-V3",
+          "score": 0.6442
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+          "page": 14,
+          "policy_code": "FB-POL-SAV-2026-V3",
+          "score": 0.6257
+        }
+      ],
+      "precision_at_4": 1.0,
+      "recall_at_4": 1.0,
+      "mrr": 1.0,
+      "keyword_score": 0.6667,
+      "citation_accuracy": 1.0
+    }
+  ]
+}
